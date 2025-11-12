@@ -3,6 +3,7 @@ import { RiHome7Fill } from "react-icons/ri";
 import { FaBell, FaBookmark, FaEnvelope, FaHashtag, FaList, FaUser } from "react-icons/fa";
 import { useState, useEffect } from "react";
 import { Inter } from "next/font/google";
+import FeedCard from "@/components/FeedCard";
 
 const inter = Inter({ subsets: ["latin"] });
 interface twitterSideBarMenuItems {
@@ -55,7 +56,7 @@ export default function Home() {
   };
 
   return (
-    <div className={inter.className}>
+    <div>
       <div className="grid grid-cols-12 h-screen w-screen px-56">
         <div className="col-span-3 pt-8 pr-6">
           <div className="flex items-center gap-2">
@@ -83,7 +84,19 @@ export default function Home() {
           <button className="px-4 py-2 mt-6 w-full font-bold bg-blue-500 hover:bg-blue-600 text-white cursor-pointer rounded-full transition-all ">Tweet</button>
           </div>
         </div>
-        <div className="col-span-6 border-r border-l border-gray-400 dark:border-gray-700"></div>
+        <div className="col-span-6 border-r border-l border-gray-400 dark:border-gray-700 overflow-scroll h-screen">
+          <FeedCard />
+          <FeedCard />
+          <FeedCard />
+          <FeedCard />
+          <FeedCard />
+          <FeedCard />
+          <FeedCard />
+          <FeedCard />
+          <FeedCard />
+          <FeedCard />
+          <FeedCard />
+        </div>
         <div className="col-span-3"></div>
       </div>
     </div>
