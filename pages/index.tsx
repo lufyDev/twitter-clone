@@ -3,6 +3,7 @@ import { RiHome7Fill } from "react-icons/ri";
 import { FaBell, FaBookmark, FaEnvelope, FaHashtag, FaList, FaUser } from "react-icons/fa";
 import { useState, useEffect } from "react";
 import { Inter } from "next/font/google";
+import { CredentialResponse, GoogleLogin } from "@react-oauth/google"
 import FeedCard from "@/components/FeedCard";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -55,6 +56,10 @@ export default function Home() {
     setIsDark(!isDark);
   };
 
+  const handleLoginWithGoogle = (cred: CredentialResponse) => {
+
+  }
+
   return (
     <div>
       <div className="grid grid-cols-12 h-screen w-screen px-56">
@@ -97,7 +102,12 @@ export default function Home() {
           <FeedCard />
           <FeedCard />
         </div>
-        <div className="col-span-3"></div>
+        <div className="col-span-3 p-5">
+          <div className="p-5 rounded-lg pr-5 dark:bg-slate-700">
+            <h1 className="my-2 text-xl">New to Twitter ?</h1>
+            <GoogleLogin onSuccess={(cred) => console.log(cred)} />
+          </div>
+        </div>
       </div>
     </div>
   );
