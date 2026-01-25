@@ -5,6 +5,9 @@ import { useState, useEffect } from "react";
 import { Inter } from "next/font/google";
 import { CredentialResponse, GoogleLogin } from "@react-oauth/google"
 import FeedCard from "@/components/FeedCard";
+import toast from "react-hot-toast";
+import { graphqlClient } from "@/clients/api";
+import { verifyUserGoogleTokenQuery } from "@/graphql/query/user";
 
 const inter = Inter({ subsets: ["latin"] });
 interface twitterSideBarMenuItems {
@@ -56,8 +59,15 @@ export default function Home() {
     setIsDark(!isDark);
   };
 
-  const handleLoginWithGoogle = (cred: CredentialResponse) => {
+  const handleLoginWithGoogle = async (cred: CredentialResponse) => {
+    const googleToken = cred.credential;
+    if(!googleToken) return toast.error(`Google token not founnd`);
+    const { verifyGoogleToken } = await graphqlClient.request(
+      verifyUserGoogleTokenQuery,
+      {token: googleToken})
 
+    toast.success('verified success');
+    if(verifyGoogleToken) window.localStorage.setItem('__twitter_token', verifyGoogleToken )
   }
 
   return (
@@ -105,7 +115,7 @@ export default function Home() {
         <div className="col-span-3 p-5">
           <div className="p-5 rounded-lg pr-5 dark:bg-slate-700">
             <h1 className="my-2 text-xl">New to Twitter ?</h1>
-            <GoogleLogin onSuccess={(cred) => console.log(cred)} />
+            <GoogleLogin onSuccess={handleLoginWithGoogle} />
           </div>
         </div>
       </div>
